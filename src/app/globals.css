@@ -53,6 +53,11 @@ a {
 header img {
   width: clamp(168px, 15vw, 225px);
 }
+@media (min-width: 1024px) {
+  header img {
+    width: clamp(178px, 16vw, 240px);
+  }
+}
 nav {
   gap: clamp(17px, 2.3vw, 42px);
   font-size: clamp(13px, 1vw, 16px);
@@ -71,10 +76,13 @@ nav {
   right: 0;
   background: var(--aqua);
   transform: scaleX(0);
-  transition: 0.25s;
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .link:hover:after,
+.link:focus-visible:after,
 .link:first-child:after {
+  transform-origin: left;
   transform: scaleX(1);
 }
 .primary,
@@ -88,7 +96,18 @@ nav {
   border-radius: 8px;
   font-weight: 750;
   font-size: 15px;
-  transition: 0.25s;
+  transition:
+    transform 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+}
+.primary svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .primary:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
 }
 .primary {
   background: var(--aqua);
@@ -201,10 +220,25 @@ b {
   }
 }
 .strip {
+  display: flex;
+  align-items: center;
   position: relative;
   overflow: hidden;
   background: #0d2038ba;
   border-block: 1px solid #ffffff20;
+}
+.marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  --fade: min(6vw, 84px);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade),
+    black calc(100% - var(--fade)),
+    transparent
+  );
 }
 .track,
 .strip ul,
@@ -251,19 +285,33 @@ b {
   );
 }
 .strip button {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
+  margin: 0 10px;
+  flex: none;
   padding: 14px;
   border-radius: 50%;
   background: var(--surface);
-  box-shadow: 0 0 18px 12px var(--surface);
   border: 1px solid #ffffff36;
 }
 @keyframes scroll {
   to {
     transform: translateX(-25%);
+  }
+}
+@media (min-width: 1024px) and (max-height: 920px) {
+  .hero {
+    padding-block: clamp(30px, calc(50svh - 360px), 60px);
+  }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  :root {
+    --head: 84px;
+    --strip: 74px;
+  }
+  h1 {
+    margin-block: 18px;
+  }
+  .actions {
+    margin-top: 24px;
   }
 }
 @media (max-width: 1023px) {
@@ -286,7 +334,7 @@ b {
     display: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 900px) and (orientation: portrait) {
   .wrap {
     width: 89%;
   }
@@ -325,6 +373,13 @@ b {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+  .primary:hover,
+  .secondary:hover {
+    transform: none;
+  }
   *,
   *:before,
   *:after {

@@ -1,14 +1,70 @@
 import Image from "next/image";
+import { site } from "@/config/site";
 import Float from "../animations/Float";
 import { Menu, ShoppingBag, ArrowRight } from "lucide-react";
 import "./concepts.css";
-function Photo({ id }: { id: string }) {
+const previews = {
+  fashion: [
+    "Model portfolio",
+    "1524504388940-b1c1722653e1",
+    "40vw",
+    "21vw",
+    340,
+  ],
+  boutique: ["Boutique", "1483985988355-763728e1935b", "31vw", "16vw", 255],
+  interior: [
+    "Interior studio",
+    "1600210492486-724fe5c67fb0",
+    "56vw",
+    "30vw",
+    472,
+  ],
+  phone: [
+    "Mobile portfolio",
+    "1534528741775-53994a69daeb",
+    "19vw",
+    "10vw",
+    158,
+  ],
+} as const;
+
+type Preview = keyof typeof previews;
+
+function Screen({
+  name,
+  children,
+}: {
+  name: Preview;
+  children: React.ReactNode;
+}) {
+  const url = site.demos[name].trim();
+  const linked = /^https?:\/\//i.test(url) && URL.canParse(url);
+  return (
+    <div className={`screen ${name}`}>
+      <div className="artwork" aria-hidden="true">
+        {children}
+      </div>
+      {linked && (
+        <a
+          className="demo"
+          href={url}
+          aria-label={`View Demo — ${previews[name][0]}`}
+        >
+          <span>View Demo</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Photo({ name }: { name: Preview }) {
+  const [, id, mobile, desktop, max] = previews[name];
   return (
     <Image
       src={"/images/demos/" + id + ".jpg"}
       alt=""
       fill
-      sizes="(max-width: 700px) 55vw, 380px"
+      sizes={`(max-width: 760px) ${mobile}, (max-width: 900px) and (orientation: portrait) ${mobile}, (max-width: 1618px) ${desktop}, ${max}px`}
       loading="eager"
     />
   );
@@ -17,8 +73,9 @@ export default function Concepts() {
   return (
     <figure aria-label="Studio concepts for a model portfolio, a clothing store, an interior studio and a mobile portfolio">
       <Float>
-        <div aria-hidden="true" className="composition">
+        <div className="composition">
           <svg
+            aria-hidden="true"
             className="network"
             viewBox="0 0 700 600"
             fill="none"
@@ -43,8 +100,8 @@ export default function Concepts() {
               />
             ))}
           </svg>
-          <div className="screen fashion">
-            <Photo id="1524504388940-b1c1722653e1" />
+          <Screen name="fashion">
+            <Photo name="fashion" />
             <div className="bar">
               <strong>ER.</strong>
               <small>HOME　　 PORTFOLIO　　 ABOUT　　 CONTACT</small>
@@ -56,15 +113,15 @@ export default function Concepts() {
               Rossi<small>MODEL　 /　 MILAN</small>
               <span>View portfolio　 ⟶</span>
             </div>
-          </div>
-          <div className="screen boutique">
+          </Screen>
+          <Screen name="boutique">
             <div className="bar">
               <Menu />
               <strong>MAISON</strong>
               <ShoppingBag />
             </div>
             <div className="collection">
-              <Photo id="1483985988355-763728e1935b" />
+              <Photo name="boutique" />
               <div className="title">
                 <small>NEW ARRIVALS</small>The Fall
                 <br />
@@ -72,9 +129,9 @@ export default function Concepts() {
                 <span>SHOP NOW</span>
               </div>
             </div>
-          </div>
-          <div className="screen interior">
-            <Photo id="1600210492486-724fe5c67fb0" />
+          </Screen>
+          <Screen name="interior">
+            <Photo name="interior" />
             <div className="bar">
               <strong>Forma®</strong>
               <small>Studio　　 Projects　　 Contact</small>
@@ -85,9 +142,9 @@ export default function Concepts() {
               <br />
               purpose.<span>Explore projects　 ↗</span>
             </div>
-          </div>
-          <div className="screen phone">
-            <Photo id="1534528741775-53994a69daeb" />
+          </Screen>
+          <Screen name="phone">
+            <Photo name="phone" />
             <div className="bar">
               A.V.
               <Menu />
@@ -98,7 +155,7 @@ export default function Concepts() {
               Vale<small>VISUAL ARTIST</small>
               <ArrowRight />
             </div>
-          </div>
+          </Screen>
         </div>
       </Float>
     </figure>

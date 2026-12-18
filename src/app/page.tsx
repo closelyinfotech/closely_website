@@ -22,9 +22,9 @@ export default function Home() {
               </span>
             </h1>
             <p className="description">
-              We design and develop exceptional websites, personal portfolios
-              and digital experiences that help individuals and businesses grow
-              online.
+              From personal portfolios to powerful online stores, we craft
+              websites that reflect your identity, connect with your audience
+              and grow your business.
             </p>
             <div className="actions flex gap-4">
               <Action label="Explore Our Work" style="primary" />

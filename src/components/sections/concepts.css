@@ -2,7 +2,7 @@
   container-type: inline-size;
   aspect-ratio: 1.15;
   position: relative;
-  animation: appear 0.85s 0.25s both;
+  animation: appear 0.85s 0.25s backwards;
 }
 .composition {
   position: absolute;
@@ -31,6 +31,14 @@
   }
 }
 .screen {
+  --tilt: 0deg;
+  --depth: 1;
+  --angle: 1;
+  transform: perspective(110cqw) rotateY(calc(var(--tilt) * var(--angle)))
+    rotate(calc(var(--rotation) * var(--angle))) scale(var(--depth));
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s ease;
   position: absolute;
   overflow: hidden;
   border-radius: 1.5cqw;
@@ -40,6 +48,57 @@
   border: 1px solid #ffffff42;
   background: #222;
   font: 1.3cqw var(--body);
+}
+.artwork {
+  display: contents;
+}
+.demo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+.demo span {
+  background: #071426ed;
+  color: white;
+  padding: 0.55em 0.8em;
+  border-radius: 6px;
+  font: 700 clamp(10px, 1.9cqw, 14px) var(--body);
+  text-align: center;
+  transition: opacity 0.2s ease;
+}
+.screen:has(:focus-visible) {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  z-index: 6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .demo:not(:hover, :focus-visible) span {
+    opacity: 0;
+  }
+  .screen:hover {
+    z-index: 5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .screen:has(:focus-visible) {
+    --angle: 0.35;
+    --depth: 1.04;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .composition:has(.screen:hover) .screen:not(:hover, :focus-within) {
+      --depth: 0.978;
+      box-shadow: 0 1.5cqw 4cqw #0005;
+    }
+    .screen:hover {
+      --angle: 0.35;
+      --depth: 1.04;
+      box-shadow:
+        0 4cqw 7cqw #0009,
+        0 1cqw 2cqw #0005;
+    }
+  }
 }
 .screen img {
   object-fit: cover;
@@ -84,7 +143,8 @@
   top: 4%;
   width: 67%;
   height: 49%;
-  transform: perspective(110cqw) rotateY(7deg) rotateZ(-6deg);
+  --tilt: 7deg;
+  --rotation: -6deg;
   background: #222;
 }
 .fashion img {
@@ -99,7 +159,7 @@
   top: 25%;
   width: 52%;
   height: 40%;
-  transform: rotate(6deg);
+  --rotation: 6deg;
   background: #faf6ed;
   color: #30271c;
 }
@@ -136,7 +196,7 @@
   height: 42%;
   top: 56%;
   left: 2%;
-  transform: rotate(-4deg);
+  --rotation: -4deg;
 }
 .interior:before,
 .phone:before {
@@ -146,8 +206,8 @@
   background: linear-gradient(90deg, #18140fbb, transparent 80%);
   z-index: 1;
 }
-.interior > *:not(img),
-.phone > *:not(img) {
+.interior .artwork > :not(img),
+.phone .artwork > :not(img) {
   z-index: 2;
 }
 .interior strong {
@@ -162,7 +222,7 @@
   height: 48%;
   top: 55%;
   left: 65%;
-  transform: rotate(7deg);
+  --rotation: 7deg;
   border: 0.72cqw solid #101114;
   outline: 0.24cqw solid #86898e;
   border-radius: 3.4cqw;
