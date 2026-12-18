@@ -1,0 +1,40 @@
+import Header from "@/components/layout/Header";
+import Action from "@/components/ui/Action";
+import Concepts from "@/components/sections/Concepts";
+import Services from "@/components/sections/Services";
+export default function Home() {
+  return (
+    <div id="home">
+      <Header />
+      <main>
+        <section className="wrap hero">
+          <div className="copy">
+            <p className="eyebrow">
+              Independent digital design &amp; development studio
+            </p>
+            <h1>
+              <span>We bring your</span>
+              <span>
+                vision <em>closer</em>
+              </span>
+              <span>
+                to the world<b>.</b>
+              </span>
+            </h1>
+            <p className="description">
+              We design and develop exceptional websites, personal portfolios
+              and digital experiences that help individuals and businesses grow
+              online.
+            </p>
+            <div className="actions flex gap-4">
+              <Action label="Explore Our Work" style="primary" />
+              <Action label="Let's Talk" style="secondary" />
+            </div>
+          </div>
+          <Concepts />
+        </section>
+        <Services />
+      </main>
+    </div>
+  );
+}
