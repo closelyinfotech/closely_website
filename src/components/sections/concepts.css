@@ -50,7 +50,8 @@
   font: 1.3cqw var(--body);
 }
 .artwork {
-  display: contents;
+  position: absolute;
+  inset: 0;
 }
 .demo {
   position: absolute;

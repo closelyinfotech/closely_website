@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 :root {
   --navy: #071426;
   --blue: #142d54;
@@ -20,6 +25,10 @@ body {
 }
 #home {
   overflow: clip;
+}
+.studio-intro {
+  margin-top: calc(-1 * var(--head));
+  padding-top: var(--head);
   background:
     radial-gradient(ellipse 45% 58% at 76% 47%, #15506388, transparent),
     radial-gradient(ellipse at 90% 70%, #142d5477, transparent 60%);
@@ -81,7 +90,8 @@ nav {
 }
 .link:hover:after,
 .link:focus-visible:after,
-.link:first-child:after {
+body:not(:has(#work:target)) .link:first-child:after,
+body:has(#work:target) .link[href="#work"]:after {
   transform-origin: left;
   transform: scaleX(1);
 }
@@ -349,11 +359,13 @@ b {
   }
   .description {
     width: 100%;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
   }
   .eyebrow {
-    font-size: clamp(9px, 2.47vw, 12px);
+    font-size: clamp(10.5px, 2.8vw, 13px);
+    line-height: 1.65;
+    text-wrap: balance;
   }
   .actions {
     margin-top: 24px;
@@ -365,6 +377,7 @@ b {
     font-size: clamp(12px, 3.5vw, 15px);
   }
   figure {
+    width: 96%;
     margin: 42px auto 0;
     max-width: 530px;
   }

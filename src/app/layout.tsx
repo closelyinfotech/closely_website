@@ -23,6 +23,7 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html
+      data-scroll-behavior="smooth"
       lang="en"
       className={[display.variable, body.variable, mono.variable].join(" ")}
     >

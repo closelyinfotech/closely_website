@@ -11,7 +11,14 @@ export default function Action({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const contact = ["Contact", "Start a Project", "Let's Talk"].includes(label);
-  const url = contact ? site.contactUrl : label === "Home" ? "#home" : "";
+  const work = label === "Our Work" || label === "Explore Our Work";
+  const url = contact
+    ? site.contactUrl
+    : work
+      ? "#work"
+      : label === "Home"
+        ? "#home"
+        : "";
   const content = (
     <>
       {label}
