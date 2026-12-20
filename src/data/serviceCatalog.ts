@@ -25,6 +25,7 @@ export const serviceCatalog: Service[] = [
       "Give customers a clear, professional place to discover your business, explore your services and get in touch.",
     features: [
       "Custom website design",
+      "Digital Product Catalogue",
       "Service and company pages",
       "Contact and enquiry forms",
       "Domain and hosting setup",

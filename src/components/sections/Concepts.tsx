@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/config/site";
+import { demoById } from "@/data/demos";
 import Float from "../animations/Float";
 import { Menu, ShoppingBag, ArrowRight } from "lucide-react";
 import "./concepts.css";
@@ -30,6 +31,12 @@ const previews = {
 
 type Preview = keyof typeof previews;
 
+const heroIds = {
+  fashion: "aria-valen",
+  boutique: "aurum",
+  interior: "dakshin-nest",
+  phone: "senthaazhini",
+};
 function Screen({
   name,
   children,
@@ -37,20 +44,38 @@ function Screen({
   name: Preview;
   children: React.ReactNode;
 }) {
-  const url = site.demos[name].trim();
+  const demo = site.useLiveHero ? demoById[heroIds[name]] : undefined;
+  const url = demo?.url ?? site.demos[name].trim();
   const linked = /^https?:\/\//i.test(url) && URL.canParse(url);
   return (
     <div className={`screen ${name}`}>
       <div className="artwork" aria-hidden="true">
-        {children}
+        {demo ? (
+          <Image
+            className="real-shot"
+            src={name === "phone" ? demo.mobileImage : demo.desktopImage}
+            alt=""
+            fill
+            loading="eager"
+            sizes={
+              name === "phone"
+                ? "(max-width:900px) 19vw, 160px"
+                : "(max-width:900px) 60vw, (max-width:1620px) 32vw, 510px"
+            }
+          />
+        ) : (
+          children
+        )}
       </div>
       {linked && (
         <a
           className="demo"
           href={url}
-          aria-label={`View Demo — ${previews[name][0]}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View Live Demo — ${demo?.name ?? previews[name][0]}`}
         >
-          <span>View Demo</span>
+          <span>View Live Demo</span>
         </a>
       )}
     </div>
@@ -71,7 +96,13 @@ function Photo({ name }: { name: Preview }) {
 }
 export default function Concepts() {
   return (
-    <figure aria-label="Studio concepts for a model portfolio, a clothing store, an interior studio and a mobile portfolio">
+    <figure
+      aria-label={
+        site.useLiveHero
+          ? "Live modelling, photography, real estate and founder demos"
+          : "Studio website concepts"
+      }
+    >
       <Float>
         <div className="composition">
           <svg

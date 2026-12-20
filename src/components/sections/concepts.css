@@ -276,3 +276,25 @@
     display: none;
   }
 }
+.screen .artwork img.real-shot {
+  width: 100% !important;
+  left: 0 !important;
+  object-position: top center;
+  object-fit: fill;
+  filter: none;
+  mask-image: none;
+}
+.screen:has(.real-shot)::before,
+.screen:has(.real-shot)::after {
+  display: none;
+}
+@media (hover: none) {
+  .screen .demo {
+    align-items: end;
+    padding-bottom: 5%;
+  }
+  .screen .demo span {
+    font-size: clamp(9px, 1.8cqw, 12px);
+    padding: 0.35em 0.6em;
+  }
+}

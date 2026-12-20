@@ -1,3 +1,4 @@
+import { demoById } from "@/data/demos";
 import Image from "next/image";
 import { useState } from "react";
 import {
@@ -32,19 +33,23 @@ function Photo({ src, small = false }: { src: string; small?: boolean }) {
     />
   );
 }
-export function Portfolios({ assets }: Props) {
+export function Portfolios() {
   return (
     <>
-      {["rajapradhap", "sherin", "mishal"].map(
+      {["aurum", "aria-valen", "senthaazhini"].map(
         (slug, i) =>
-          assets[slug] && (
+          demoById[slug] && (
             <div
               key={slug}
               className={"case case-" + i + (i === 2 ? " handset" : " paper")}
             >
               <Photo
                 small={i === 2}
-                src={i === 2 ? assets[slug].mobile : assets[slug].desktop}
+                src={
+                  i === 2
+                    ? demoById[slug].mobileImage
+                    : demoById[slug].desktopImage
+                }
               />
             </div>
           ),
@@ -76,13 +81,15 @@ function InteriorPage() {
   );
 }
 export function Studio() {
+  const demo = demoById["dakshin-nest"];
+  if (!demo) return <InteriorPage />;
   return (
     <>
-      <InteriorPage />
-      <div className="inquiry paper">
-        Start a conversation<small>Your name</small>
-        <small>Email address</small>
-        <span>Enquire　 ↗</span>
+      <div className="store paper">
+        <Photo src={demo.desktopImage} />
+      </div>
+      <div className="case-2 handset">
+        <Photo small src={demo.mobileImage} />
       </div>
     </>
   );
