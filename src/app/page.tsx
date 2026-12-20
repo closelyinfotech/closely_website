@@ -1,4 +1,8 @@
 import LiveDemos from "@/components/sections/LiveDemos";
+import WhyClosely from "@/components/sections/WhyClosely";
+import OurProcess from "@/components/sections/OurProcess";
+import TechnologyStack from "@/components/sections/TechnologyStack";
+import "@/components/sections/studio.css";
 import Header from "@/components/layout/Header";
 import Action from "@/components/ui/Action";
 import Concepts from "@/components/sections/Concepts";
@@ -42,6 +46,9 @@ export default function Home() {
         <FeaturedWork />
         <ServiceExplorer />
         <LiveDemos />
+        <WhyClosely />
+        <OurProcess />
+        <TechnologyStack />
       </main>
     </div>
   );

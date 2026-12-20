@@ -9,7 +9,7 @@ export default function Header() {
   const [current, setCurrent] = useState("Home");
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const sections = ["demos", "services", "work"].map((id) =>
+    const sections = ["why-closely", "demos", "services", "work"].map((id) =>
       document.getElementById(id),
     );
     const update = () => {
@@ -22,13 +22,15 @@ export default function Header() {
         (el) => el && el.getBoundingClientRect().top <= line,
       );
       setCurrent(
-        active?.id === "demos"
-          ? "Live Demos"
-          : active?.id === "services"
-            ? "Services"
-            : active
-              ? "Our Work"
-              : "Home",
+        active?.id === "why-closely"
+          ? ""
+          : active?.id === "demos"
+            ? "Live Demos"
+            : active?.id === "services"
+              ? "Services"
+              : active
+                ? "Our Work"
+                : "Home",
       );
     };
     const resize = () => {

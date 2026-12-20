@@ -68,10 +68,17 @@ export default function ServiceAccordion({
     }
     pin();
     const stop = () => cancelAnimationFrame(frame);
+    const stopForLink = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest("a")) stop();
+    };
+    document.addEventListener("click", stopForLink, true);
+    window.addEventListener("hashchange", stop);
     window.addEventListener("wheel", stop, { passive: true });
     window.addEventListener("touchmove", stop, { passive: true });
     return () => {
       stop();
+      document.removeEventListener("click", stopForLink, true);
+      window.removeEventListener("hashchange", stop);
       window.removeEventListener("wheel", stop);
       window.removeEventListener("touchmove", stop);
     };
