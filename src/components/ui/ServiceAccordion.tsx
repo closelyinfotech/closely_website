@@ -1,6 +1,6 @@
 "use client";
-import { useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Check, ArrowUpRight } from "lucide-react";
 import { activeServices } from "@/data/serviceCatalog";
 import { publishedDemos } from "@/data/demos";
@@ -50,18 +50,32 @@ export default function ServiceAccordion({
     animate: { opacity: 1, y: 0 },
     transition: { delay: reduced ? 0 : delay, duration: reduced ? 0 : 0.2 },
   });
-  // When a panel above closes, keep the newly selected heading below the sticky bar.
-  function keepVisible() {
-    const row = rows.current.find(
-      (button) => button?.getAttribute("aria-expanded") === "true",
-    );
+  // While earlier rows shrink, keep the clicked heading under the pointer.
+  const anchor = useRef<{ index: number; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const target = anchor.current;
+    if (!target) return;
+    const row = rows.current[target.index];
     if (!row) return;
-    const gap =
-      row.getBoundingClientRect().top -
-      (document.querySelector("header")?.offsetHeight ?? 0) -
-      10;
-    if (gap < -1) window.scrollBy({ top: gap, behavior: "instant" });
-  }
+    let frame = 0;
+    const end = performance.now() + (reduced ? 0 : 380);
+    function pin() {
+      if (!row) return;
+      const delta = row.getBoundingClientRect().top - target!.top;
+      if (Math.abs(delta) > 1)
+        window.scrollBy({ top: delta, behavior: "instant" });
+      if (performance.now() < end) frame = requestAnimationFrame(pin);
+    }
+    pin();
+    const stop = () => cancelAnimationFrame(frame);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchmove", stop, { passive: true });
+    return () => {
+      stop();
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchmove", stop);
+    };
+  }, [active, reduced]);
   return (
     <div className="service-layout">
       <div className="service-list">
@@ -78,11 +92,15 @@ export default function ServiceAccordion({
                   aria-expanded={open}
                   aria-controls={"details-" + service.id}
                   id={"select-" + service.id}
-                  onClick={() =>
+                  onClick={(e) => {
+                    anchor.current = {
+                      index: i,
+                      top: e.currentTarget.getBoundingClientRect().top,
+                    };
                     setActive((prev) =>
                       prev === service.id ? null : service.id,
-                    )
-                  }
+                    );
+                  }}
                   onKeyDown={(e) => {
                     const count = activeServices.length;
                     const target = (
@@ -124,56 +142,47 @@ export default function ServiceAccordion({
                 inert={!open}
                 aria-hidden={!open}
               >
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div
-                      key={service.id}
-                      className="service-panel"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{
-                        height: 0,
-                        opacity: 0,
-                        transition: { duration: reduced ? 0 : 0.25 },
-                      }}
-                      transition={{
-                        duration: reduced ? 0 : 0.35,
-                        ease: [0.25, 0.8, 0.25, 1],
-                      }}
-                      onUpdate={keepVisible}
-                      onAnimationComplete={keepVisible}
-                    >
-                      <div className="service-details">
-                        <motion.p {...reveal(0.025)}>
-                          {service.description}
-                        </motion.p>
-                        {mobile && (
-                          <ServicePreview service={service} assets={assets} />
-                        )}
-                        <div className="service-benefits">
-                          <ul>
-                            {service.features.map((f, j) => (
-                              <motion.li key={f} {...reveal(0.06 + j * 0.05)}>
-                                <Check size={16} />
-                                {f}
-                              </motion.li>
-                            ))}
-                          </ul>
-                          <motion.div
-                            {...reveal(0.06 + service.features.length * 0.05)}
-                          >
-                            <Action
-                              label={service.ctaLabel}
-                              style="service-action"
-                              service={{ id: service.id, title: service.title }}
-                            />
-                            <DemoLinks service={service} />
-                          </motion.div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  className="service-panel"
+                  initial={false}
+                  animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+                  transition={{
+                    duration: reduced ? 0 : open ? 0.35 : 0.25,
+                    ease: [0.25, 0.8, 0.25, 1],
+                  }}
+                >
+                  <div
+                    className="service-details"
+                    key={open ? "expanded" : "closed"}
+                  >
+                    <motion.p {...reveal(0.025)}>
+                      {service.description}
+                    </motion.p>
+                    {mobile && open && (
+                      <ServicePreview service={service} assets={assets} />
+                    )}
+                    <div className="service-benefits">
+                      <ul>
+                        {service.features.map((f, j) => (
+                          <motion.li key={f} {...reveal(0.06 + j * 0.05)}>
+                            <Check size={16} />
+                            {f}
+                          </motion.li>
+                        ))}
+                      </ul>
+                      <motion.div
+                        {...reveal(0.06 + service.features.length * 0.05)}
+                      >
+                        <Action
+                          label={service.ctaLabel}
+                          style="service-action"
+                          service={{ id: service.id, title: service.title }}
+                        />
+                        <DemoLinks service={service} />
+                      </motion.div>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             </div>
           );

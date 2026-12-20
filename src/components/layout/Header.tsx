@@ -9,7 +9,7 @@ export default function Header() {
   const [current, setCurrent] = useState("Home");
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const sections = ["services", "work"].map((id) =>
+    const sections = ["demos", "services", "work"].map((id) =>
       document.getElementById(id),
     );
     const update = () => {
@@ -22,7 +22,13 @@ export default function Header() {
         (el) => el && el.getBoundingClientRect().top <= line,
       );
       setCurrent(
-        active?.id === "services" ? "Services" : active ? "Our Work" : "Home",
+        active?.id === "demos"
+          ? "Live Demos"
+          : active?.id === "services"
+            ? "Services"
+            : active
+              ? "Our Work"
+              : "Home",
       );
     };
     const resize = () => {
@@ -49,7 +55,13 @@ export default function Header() {
     <header className={scrolled ? "scrolled" : ""}>
       <div className="wrap flex items-center justify-between">
         <a href="#home">
-          <Image src={site.logo} alt={site.name} width={220} height={55} loading="eager" />
+          <Image
+            src={site.logo}
+            alt={site.name}
+            width={220}
+            height={55}
+            loading="eager"
+          />
         </a>
         <nav className="hidden lg:flex">{links}</nav>
         <div className="hidden lg:block">

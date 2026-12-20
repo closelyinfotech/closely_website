@@ -1,3 +1,4 @@
+import LiveDemos from "@/components/sections/LiveDemos";
 import Header from "@/components/layout/Header";
 import Action from "@/components/ui/Action";
 import Concepts from "@/components/sections/Concepts";
@@ -40,6 +41,7 @@ export default function Home() {
         </div>
         <FeaturedWork />
         <ServiceExplorer />
+        <LiveDemos />
       </main>
     </div>
   );
