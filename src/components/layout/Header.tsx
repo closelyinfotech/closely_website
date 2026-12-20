@@ -6,10 +6,27 @@ import Action from "../ui/Action";
 import { site } from "@/config/site";
 export default function Header() {
   const [scrolled, set] = useState(false);
+  const [current, setCurrent] = useState("Home");
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const update = () => set(window.scrollY > 8);
+    const sections = ["services", "work"].map((id) =>
+      document.getElementById(id),
+    );
+    const update = () => {
+      set(window.scrollY > 8);
+      const line = Math.max(
+        innerHeight * 0.3,
+        (document.querySelector("header")?.offsetHeight ?? 0) + 2,
+      );
+      const active = sections.find(
+        (el) => el && el.getBoundingClientRect().top <= line,
+      );
+      setCurrent(
+        active?.id === "services" ? "Services" : active ? "Our Work" : "Home",
+      );
+    };
     const resize = () => {
+      update();
       if (innerWidth >= 1024) menu.current?.close();
     };
     update();
@@ -21,13 +38,18 @@ export default function Header() {
     };
   }, []);
   const links = site.links.map((label) => (
-    <Action key={label} label={label} style="link" />
+    <Action
+      key={label}
+      label={label}
+      style="link"
+      current={label === current}
+    />
   ));
   return (
     <header className={scrolled ? "scrolled" : ""}>
       <div className="wrap flex items-center justify-between">
         <a href="#home">
-          <Image src={site.logo} alt={site.name} width={220} height={55} />
+          <Image src={site.logo} alt={site.name} width={220} height={55} loading="eager" />
         </a>
         <nav className="hidden lg:flex">{links}</nav>
         <div className="hidden lg:block">

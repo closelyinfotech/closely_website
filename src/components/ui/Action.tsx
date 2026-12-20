@@ -2,32 +2,46 @@
 import { useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { site } from "@/config/site";
+import type { ServiceContext } from "@/types/service";
 export default function Action({
   label,
   style = "",
+  current,
+  service,
 }: {
   label: string;
   style?: string;
+  current?: boolean;
+  service?: ServiceContext;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const contact = ["Contact", "Start a Project", "Let's Talk"].includes(label);
+  const contact =
+    !!service || ["Contact", "Start a Project", "Let's Talk"].includes(label);
   const work = label === "Our Work" || label === "Explore Our Work";
   const url = contact
     ? site.contactUrl
     : work
       ? "#work"
-      : label === "Home"
-        ? "#home"
-        : "";
+      : label === "Services"
+        ? "#services"
+        : label === "Home"
+          ? "#home"
+          : "";
   const content = (
     <>
       {label}
-      {style === "primary" && <ArrowUpRight size={19} />}
+      {(style === "primary" || service) && <ArrowUpRight size={19} />}
     </>
   );
   if (url)
     return (
-      <a className={style} href={url}>
+      <a
+        className={style}
+        href={url}
+        aria-current={current ? "location" : undefined}
+        data-service-id={service?.id}
+        data-service-name={service?.title}
+      >
         {content}
       </a>
     );
@@ -37,6 +51,8 @@ export default function Action({
         {content}
       </button>
       <dialog
+        data-service-id={service?.id}
+        data-service-name={service?.title}
         aria-label={label}
         ref={ref}
         onClick={(e) => {
@@ -51,14 +67,17 @@ export default function Action({
           >
             <X />
           </button>
-          <h2 className="text-2xl mb-4">{label}</h2>
+          <h2 className="text-2xl mb-4">
+            {service ? "Start a Project" : label}
+          </h2>
+          {service && (
+            <p className="mb-3 text-[var(--aqua)]">{service.title}</p>
+          )}
           {contact
             ? "Project enquiries will open when the studio launches."
-            : label === "Services"
-              ? "We offer portfolios, business websites, online stores, custom applications, redesigns and ongoing support."
-              : label === "About Us"
-                ? "Closely Info Tech is an independent digital design and development studio based in India."
-                : "Our full collection is coming soon. The four designs on this page are studio concepts."}
+            : label === "About Us"
+              ? "Closely Info Tech is an independent digital design and development studio based in India."
+              : "Our full collection is coming soon. The four designs on this page are studio concepts."}
         </div>
       </dialog>
     </>

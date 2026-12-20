@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ChevronsDown, ChevronsUp } from "lucide-react";
 import type { Project } from "@/types/project";
@@ -10,6 +10,8 @@ export default function ProjectMockup({ project: p }: { project: Project }) {
   const [hover, setHover] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const active = expanded || hover;
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
     <div
       className="mockup"
@@ -23,11 +25,16 @@ export default function ProjectMockup({ project: p }: { project: Project }) {
             "(min-width: 901px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
           ).matches
         ) {
-          request(true);
-          setHover(true);
+          timer.current = window.setTimeout(() => {
+            request(true);
+            setHover(true);
+          }, 420);
         }
       }}
-      onPointerLeave={() => setHover(false)}
+      onPointerLeave={() => {
+        window.clearTimeout(timer.current);
+        setHover(false);
+      }}
     >
       <div className="browser-frame">
         <div className="chrome-bar" aria-hidden="true">

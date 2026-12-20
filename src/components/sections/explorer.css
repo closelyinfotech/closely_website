@@ -1,0 +1,198 @@
+#services {
+  background: var(--navy);
+  scroll-margin-top: var(--head);
+  padding: clamp(100px, 8vw, 136px) 0;
+  overflow-anchor: none;
+}
+.service-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: clamp(48px, 5vw, 82px);
+}
+.service-heading h2 {
+  font: 600 clamp(52px, 5.6vw, 90px)/1.02 var(--display);
+  letter-spacing: -0.058em;
+  margin-top: 25px;
+}
+.service-heading h2 span,
+.service-action {
+  color: var(--aqua);
+}
+.service-heading > p,
+.service-details > p {
+  color: #b8c6d7;
+  line-height: 1.7;
+  font-size: clamp(16px, 1.2vw, 19px);
+}
+.service-heading > p {
+  width: 36%;
+  max-width: 440px;
+  margin-bottom: 4px;
+}
+.service-layout {
+  display: grid;
+  grid-template-columns: 43% 52%;
+  gap: 5%;
+  align-items: start;
+}
+.service-list {
+  border-top: 1px solid #ffffff30;
+}
+.service-item {
+  border-bottom: 1px solid #ffffff30;
+  --indent: clamp(42px, 4.2vw, 68px);
+}
+.service-item h3 button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--indent) 1fr auto;
+  text-align: left;
+  align-items: center;
+  font: 500 clamp(20px, 1.94vw, 31px)/1.18 var(--display);
+  letter-spacing: -0.035em;
+  padding: clamp(19px, 1.65vw, 28px) 0;
+  color: #eef4fa;
+  transition: color 0.25s;
+  scroll-margin-top: calc(var(--head) + 16px);
+}
+.service-item h3 span {
+  font: 14px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  position: relative;
+}
+.service-item h3 svg {
+  width: 22px;
+  stroke-width: 1.5;
+}
+.service-item h3 button:is(:hover, [aria-expanded="true"]),
+.service-item [aria-expanded="true"] span {
+  color: var(--aqua);
+}
+.service-item [aria-expanded="true"] span:after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin: 0 0 3px 8px;
+}
+.service-details {
+  padding: 0 4% 16px var(--indent);
+}
+.service-details > p {
+  font-size: 16px;
+  max-width: 46ch;
+}
+.service-benefits ul {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0 12px;
+  font-size: 15px;
+  color: #d3deeb;
+}
+.service-benefits li,
+.service-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.service-benefits li svg {
+  color: var(--aqua);
+  flex: none;
+}
+.service-action {
+  min-height: 46px;
+  font-weight: 700;
+  transition: color 0.25s;
+}
+.service-action:hover {
+  color: white;
+}
+.service-stage {
+  position: sticky;
+  top: calc(var(--head) + 20px);
+  width: 100%;
+  aspect-ratio: 1.08;
+  max-height: calc(100svh - var(--head) - 42px);
+  container-type: size;
+  background: radial-gradient(ellipse at 60% 48%, #194562, var(--surface) 74%);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #ffffff0d;
+}
+.service-stage figure,
+.service-lines {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.service-lines {
+  color: #62cbd633;
+}
+.service-stage figcaption {
+  position: absolute;
+  bottom: 4%;
+  color: #c4d3e3;
+  font: clamp(10px, 1.8cqw, 13px) var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  #services {
+    padding: 70px 0 96px;
+  }
+  .service-heading {
+    display: block;
+    margin-bottom: 38px;
+  }
+  .service-heading h2 {
+    font-size: clamp(44px, 11vw, 68px);
+    margin: 18px 0;
+  }
+  .service-heading > p {
+    width: auto;
+  }
+  .service-layout {
+    grid-template-columns: 100%;
+    gap: 0;
+    border-top: 1px solid #ffffff30;
+  }
+  .service-item,
+  .service-list,
+  .service-details:not([hidden]) {
+    display: contents;
+  }
+  .service-item h3 button {
+    font-size: clamp(18px, 4.7vw, 24px);
+    border-bottom: 1px solid #ffffff29;
+  }
+  .service-item h3 button[aria-expanded="true"] {
+    border: 0;
+  }
+  .service-stage {
+    grid-row: var(--preview-row);
+    position: relative;
+    top: auto;
+    margin: 20px auto 0;
+    max-width: 540px;
+    max-height: none;
+    aspect-ratio: 1.14;
+  }
+  .service-benefits {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ffffff29;
+  }
+  .service-stage figcaption {
+    letter-spacing: 0.035em;
+    font-size: clamp(9px, 2.35vw, 12px);
+  }
+}

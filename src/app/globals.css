@@ -90,8 +90,7 @@ nav {
 }
 .link:hover:after,
 .link:focus-visible:after,
-body:not(:has(#work:target)) .link:first-child:after,
-body:has(#work:target) .link[href="#work"]:after {
+.link[aria-current="location"]:after {
   transform-origin: left;
   transform: scaleX(1);
 }

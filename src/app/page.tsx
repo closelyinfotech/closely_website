@@ -3,6 +3,7 @@ import Action from "@/components/ui/Action";
 import Concepts from "@/components/sections/Concepts";
 import Services from "@/components/sections/Services";
 import FeaturedWork from "@/components/sections/FeaturedWork";
+import ServiceExplorer from "@/components/sections/ServiceExplorer";
 export default function Home() {
   return (
     <div id="home">
@@ -38,6 +39,7 @@ export default function Home() {
           <Services />
         </div>
         <FeaturedWork />
+        <ServiceExplorer />
       </main>
     </div>
   );
