@@ -25,7 +25,7 @@ const projects: Project[] = [
     status: "completed",
     featured: true,
     displayOrder: 1,
-    publicationApproved: false,
+    publicationApproved: true,
   }),
   project({
     id: "02",
@@ -44,7 +44,7 @@ const projects: Project[] = [
     status: "completed",
     featured: true,
     displayOrder: 2,
-    publicationApproved: false,
+    publicationApproved: true,
   }),
   project({
     id: "03",
@@ -59,7 +59,7 @@ const projects: Project[] = [
     status: "in-development",
     featured: true,
     displayOrder: 3,
-    publicationApproved: false,
+    publicationApproved: true,
   }),
   project({
     id: "04",
@@ -78,7 +78,7 @@ const projects: Project[] = [
     status: "completed",
     featured: true,
     displayOrder: 4,
-    publicationApproved: false,
+    publicationApproved: true,
   }),
 ];
 const preview =
