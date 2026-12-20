@@ -36,7 +36,7 @@ export default function FeaturedWork() {
           <p>
             {featuredProjects.length
               ? "From personal brands to online stores, discover how we bring our clients' ideas to life through thoughtful design and development."
-              : "Our selection of client projects is coming soon."}
+              : "We’ll share our latest portfolios and online stores here soon."}
           </p>
         </div>
         {featuredProjects.length > 0 && (
