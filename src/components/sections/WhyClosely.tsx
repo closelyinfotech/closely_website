@@ -26,9 +26,7 @@ export default function WhyClosely() {
             <span>closely</span> with you<b>.</b>
           </h2>
           <p className="studio-copy">
-            We&apos;re a small team of designers and developers who work
-            directly with you, from the first conversation to the final launch
-            and beyond.
+            You speak directly with the people designing and building your website, from the first conversation through launch and support.
           </p>
         </div>
         <BrandNetwork active={active} select={select} />

@@ -9,9 +9,15 @@ export default function Header() {
   const [current, setCurrent] = useState("Home");
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const sections = ["about", "why-closely", "demos", "services", "work"].map(
-      (id) => document.getElementById(id),
-    );
+    const sections = [
+      "contact",
+      "faq",
+      "about",
+      "why-closely",
+      "demos",
+      "services",
+      "work",
+    ].map((id) => document.getElementById(id));
     const update = () => {
       set(window.scrollY > 8);
       const line = Math.max(
@@ -22,17 +28,21 @@ export default function Header() {
         (el) => el && el.getBoundingClientRect().top <= line,
       );
       setCurrent(
-        active?.id === "about"
-          ? "About Us"
-          : active?.id === "why-closely"
+        active?.id === "contact"
+          ? "Contact"
+          : active?.id === "faq"
             ? ""
-            : active?.id === "demos"
-              ? "Live Demos"
-              : active?.id === "services"
-                ? "Services"
-                : active
-                  ? "Our Work"
-                  : "Home",
+            : active?.id === "about"
+              ? "About Us"
+              : active?.id === "why-closely"
+                ? ""
+                : active?.id === "demos"
+                  ? "Live Demos"
+                  : active?.id === "services"
+                    ? "Services"
+                    : active
+                      ? "Our Work"
+                      : "Home",
       );
     };
     const resize = () => {

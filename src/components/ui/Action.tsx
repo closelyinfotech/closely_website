@@ -1,7 +1,6 @@
 "use client";
 import type { DemoEnquiry } from "@/data/demos";
-import { useRef } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/config/site";
 import type { ServiceContext } from "@/types/service";
 export default function Action({
@@ -17,7 +16,6 @@ export default function Action({
   service?: ServiceContext;
   demo?: DemoEnquiry;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const contact =
     !!demo ||
     !!service ||
@@ -42,66 +40,33 @@ export default function Action({
       {(style === "primary" || service) && <ArrowUpRight size={19} />}
     </>
   );
-  if (url)
-    return (
-      <a
-        className={style}
-        href={url}
-        aria-current={current ? "location" : undefined}
-        data-service-id={demo?.serviceId ?? service?.id}
-        data-demo-id={demo?.demoId}
-        data-demo-name={demo?.demoName}
-        data-demo-url={demo?.demoUrl}
-        data-category={demo?.category}
-        data-source={demo?.source}
-        data-service-name={service?.title}
-      >
-        {content}
-      </a>
-    );
+  if (!url) return null;
   return (
-    <>
-      <button className={style} onClick={() => ref.current?.showModal()}>
-        {content}
-      </button>
-      <dialog
-        data-service-id={demo?.serviceId ?? service?.id}
-        data-demo-id={demo?.demoId}
-        data-demo-name={demo?.demoName}
-        data-demo-url={demo?.demoUrl}
-        data-category={demo?.category}
-        data-source={demo?.source}
-        data-service-name={service?.title}
-        aria-label={label}
-        ref={ref}
-        onClick={(e) => {
-          if (e.target === ref.current) ref.current?.close();
-        }}
-      >
-        <div className="p-8">
-          <button
-            className="float-right p-2"
-            aria-label="Close"
-            onClick={() => ref.current?.close()}
-          >
-            <X />
-          </button>
-          <h2 className="text-2xl mb-4">
-            {service || demo ? "Start a Project" : label}
-          </h2>
-          {service && (
-            <p className="mb-3 text-[var(--aqua)]">{service.title}</p>
-          )}
-          {demo ? (
-            <>
-              Interested in a website like <strong>{demo.demoName}</strong>?
-              Project enquiries will open when the studio launches.
-            </>
-          ) : (
-            "Project enquiries will open when the studio launches."
-          )}
-        </div>
-      </dialog>
-    </>
+    <a
+      className={style}
+      href={url}
+      onClick={
+        contact
+          ? () =>
+              window.dispatchEvent(
+                new CustomEvent("closely:enquiry", {
+                  detail: demo
+                    ? demo.demoName + " · " + demo.category
+                    : (service?.title ?? ""),
+                }),
+              )
+          : undefined
+      }
+      aria-current={current ? "location" : undefined}
+      data-service-id={demo?.serviceId ?? service?.id}
+      data-demo-id={demo?.demoId}
+      data-demo-name={demo?.demoName}
+      data-demo-url={demo?.demoUrl}
+      data-category={demo?.category}
+      data-source={demo?.source}
+      data-service-name={service?.title}
+    >
+      {content}
+    </a>
   );
 }

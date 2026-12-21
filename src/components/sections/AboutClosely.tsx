@@ -9,25 +9,21 @@ export default function AboutClosely() {
           <div>
             <p className="eyebrow">06 / ABOUT CLOSELY</p>
             <h2 id="about-heading">
-              Three developers.
-              <br />
-              <span>One vision</span>
+              Built around <br />
+              <span>your vision</span>
               <b>.</b>
             </h2>
             <div className="about-story">
               <p>
-                Closely Info Tech is an independent digital studio based in
-                India, founded by three developers with a shared passion for
-                design, technology and problem-solving.
+                Closely Info Tech is an independent digital design and
+                development studio based in India. We bring together creativity,
+                technology and business understanding to build digital
+                experiences that serve a purpose.
               </p>
               <p>
-                We started Closely to help individuals, entrepreneurs and
-                growing businesses establish their digital presence through
-                thoughtfully designed websites and custom applications.
-              </p>
-              <p>
-                From understanding your requirements to launching your website,
-                we work closely with you at every step.
+                From personal portfolios to business platforms, we work closely
+                with our clients to turn their ideas into meaningful digital
+                experiences.
               </p>
             </div>
           </div>
@@ -49,13 +45,6 @@ export default function AboutClosely() {
               they grow.
             </p>
           </div>
-        </div>
-        <div className="about-closing">
-          <h3>Why Closely?</h3>
-          <p>
-            Because we believe the best digital experiences are created by
-            working <span>closely</span> together.
-          </p>
         </div>
       </div>
     </section>

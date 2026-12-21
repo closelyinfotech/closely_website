@@ -1,7 +1,7 @@
 export const site = {
   name: "Closely Info Tech",
   logo: "/images/brand/temporary.svg",
-  contactUrl: "",
+  contactUrl: "#contact",
   useLiveHero: true,
   // Set individual absolute HTTP(S) URLs when demos are published.
   demos: {

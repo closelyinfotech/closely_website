@@ -1,5 +1,11 @@
 "use client";
-import { useRef, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useRef,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, ArrowUpRight } from "lucide-react";
 import { activeServices } from "@/data/serviceCatalog";
@@ -43,6 +49,25 @@ export default function ServiceAccordion({
     () => matchMedia(mobileQuery).matches,
     () => false,
   );
+  useEffect(() => {
+    function revealService(event?: Event) {
+      const hash =
+        event instanceof CustomEvent
+          ? "#select-" + event.detail
+          : location.hash;
+      const service = activeServices.find((s) => hash === "#select-" + s.id);
+      if (!service) return;
+      anchor.current = null;
+      setActive(service.id);
+    }
+    revealService();
+    window.addEventListener("hashchange", revealService);
+    window.addEventListener("closely:service", revealService);
+    return () => {
+      window.removeEventListener("hashchange", revealService);
+      window.removeEventListener("closely:service", revealService);
+    };
+  }, []);
   const reduced = useReducedMotion();
   const selected = activeServices.find((s) => s.id === active) ?? null;
   const reveal = (delay: number) => ({

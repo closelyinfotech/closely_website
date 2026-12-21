@@ -1,3 +1,6 @@
+import FAQ from "@/components/sections/FAQ";
+import ContactFooter from "@/components/layout/ContactFooter";
+import "@/components/sections/closing.css";
 import LiveDemos from "@/components/sections/LiveDemos";
 import WhyClosely from "@/components/sections/WhyClosely";
 import OurProcess from "@/components/sections/OurProcess";
@@ -54,7 +57,9 @@ export default function Home() {
         <TechnologyStack />
         <AboutClosely />
         <Testimonials />
+        <FAQ />
       </main>
+      <ContactFooter />
     </div>
   );
 }

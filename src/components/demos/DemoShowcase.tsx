@@ -33,6 +33,7 @@ function ShareDesign({ demo }: { demo: Demo }) {
   }, [message]);
   async function share(copyOnly = false) {
     const url = new URL(location.href);
+    url.searchParams.delete("preview");
     url.searchParams.set("demo", demo.slug);
     url.hash = "demos";
     if (!copyOnly && navigator.share) {
