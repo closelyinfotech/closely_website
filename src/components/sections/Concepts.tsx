@@ -54,13 +54,14 @@ function Screen({
           <Image
             className="real-shot"
             src={name === "phone" ? demo.mobileImage : demo.desktopImage}
-            alt=""
+            alt={demo.name + " " + demo.category + " homepage"}
             fill
             loading="eager"
+            fetchPriority={name === "fashion" ? "high" : "auto"}
             sizes={
               name === "phone"
                 ? "(max-width:900px) 19vw, 160px"
-                : "(max-width:900px) 60vw, (max-width:1620px) 32vw, 510px"
+                : `(max-width:900px) ${name === "boutique" ? "47vw" : "60vw"}, (max-width:1620px) ${name === "boutique" ? 25 : 32}vw, ${name === "boutique" ? 410 : 510}px`
             }
           />
         ) : (
@@ -71,6 +72,7 @@ function Screen({
         <a
           className="demo"
           href={url}
+          data-demo-view={demo?.name}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`View Live Demo — ${demo?.name ?? previews[name][0]}`}

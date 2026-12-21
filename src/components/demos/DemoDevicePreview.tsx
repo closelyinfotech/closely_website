@@ -32,6 +32,7 @@ export function LiveLink({
     <a
       className="gallery-link"
       href={demo.url}
+      data-demo-view={demo.name}
       target="_blank"
       rel="noopener noreferrer"
     >

@@ -1,7 +1,11 @@
 "use client";
+import WhatsApp from "../ui/whatsapp";
+import Instagram from "../ui/instagram";
+import FloatingChat from "../ui/FloatingChat";
+import { listenForEvents } from "@/config/events";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowUp, Mail, MessageCircle, MapPin } from "lucide-react";
+import { ArrowUp, Mail, MapPin } from "lucide-react";
 import { site } from "@/config/site";
 import { contact, enquiry } from "@/config/contact";
 
@@ -28,14 +32,16 @@ export default function ContactFooter() {
     window.addEventListener("closely:enquiry", update);
     return () => window.removeEventListener("closely:enquiry", update);
   }, []);
+  useEffect(listenForEvents, []);
   const links = enquiry(topic);
   const channels = [
-    ["WhatsApp", links.whatsapp],
-    ["Email", links.email],
-    ["Instagram", links.instagram],
-  ];
+    ["WhatsApp", links.whatsapp, WhatsApp],
+    ["Email", links.email, Mail],
+    ["Instagram", links.instagram, Instagram],
+  ] as const;
   return (
     <>
+      <FloatingChat href={links.whatsapp} />
       <section
         id="contact"
         className="ending"
@@ -83,7 +89,7 @@ export default function ContactFooter() {
           <div className="contact-actions">
             {links.whatsapp && (
               <a className="primary" href={links.whatsapp}>
-                <MessageCircle size={19} />
+                <WhatsApp size={19} />
                 Chat on WhatsApp
               </a>
             )}
@@ -98,13 +104,28 @@ export default function ContactFooter() {
             )}
           </div>
           <div className="channels">
-            {links.whatsapp && <a href={links.whatsapp}>+{contact.whatsapp}</a>}
-            {links.email && <a href={links.email}>{contact.email}</a>}
+            {links.whatsapp && (
+              <a href={links.whatsapp}>
+                <WhatsApp />+
+                {contact.whatsapp.replace(
+                  /^(\d{2})(\d{5})(\d{5})$/,
+                  "$1 $2 $3",
+                )}
+              </a>
+            )}
+            {links.email && (
+              <a href={links.email}>
+                <Mail size={19} />
+                {contact.email}
+              </a>
+            )}
             {links.instagram && (
-              <a href={links.instagram}>@{contact.instagram}</a>
+              <a href={links.instagram}>
+                <Instagram />@{contact.instagram}
+              </a>
             )}
             <span>
-              <MapPin size={16} />
+              <MapPin size={19} />
               {contact.location}
             </span>
           </div>
@@ -159,11 +180,12 @@ export default function ContactFooter() {
                 </a>
               ))}
             </div>
-            <div>
+            <div className="connect">
               <h3>Connect</h3>
-              {channels.map(([label, url]) =>
+              {channels.map(([label, url, Icon]) =>
                 url ? (
                   <a key={label} href={url}>
+                    <Icon size={19} />
                     {label}
                   </a>
                 ) : null,
@@ -171,7 +193,10 @@ export default function ContactFooter() {
               {!channels.some(([, url]) => url) && (
                 <a href="#contact">Get in touch</a>
               )}
-              <span>{contact.location}</span>
+              <span>
+                <MapPin size={19} />
+                {contact.location}
+              </span>
             </div>
           </div>
           <div className="copyright">

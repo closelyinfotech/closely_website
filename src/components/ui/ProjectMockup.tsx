@@ -74,6 +74,7 @@ export default function ProjectMockup({ project: p }: { project: Project }) {
       <a
         className="open-site"
         href={p.websiteUrl}
+        data-project-view=""
         target="_blank"
         rel="noopener noreferrer"
         aria-label={"Open " + p.name + " in a new tab"}

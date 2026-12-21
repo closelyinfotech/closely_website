@@ -75,6 +75,7 @@ export default function Header() {
             width={220}
             height={55}
             loading="eager"
+            fetchPriority="high"
           />
         </a>
         <nav className="hidden lg:flex">{links}</nav>

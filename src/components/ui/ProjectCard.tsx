@@ -23,6 +23,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
       <a
         className="visit"
         href={p.websiteUrl}
+        data-project-view=""
         target="_blank"
         rel="noopener noreferrer"
       >

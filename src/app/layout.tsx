@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+import {
+  siteUrl,
+  title,
+  description,
+  socialImage,
+  organization,
+} from "@/config/seo";
 import localFont from "next/font/local";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -14,11 +22,41 @@ const body = localFont({
 const mono = localFont({
   src: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
   variable: "--mono",
+  preload: false,
 });
-export const metadata = {
-  title: site.name + " | Digital Design & Development Studio",
-  description:
-    "Independent studio in India designing and developing portfolios, business websites and online stores.",
+const alt =
+  "Closely Info Tech — We bring your vision closer to the world. Portfolio and business website previews.";
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    type: "website",
+    title,
+    description,
+    siteName: site.name,
+    url: siteUrl,
+    locale: "en_IN",
+    images: [{ url: socialImage, width: 1200, height: 630, alt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: socialImage, alt }],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      ...[16, 32].map((n) => ({
+        url: "/favicon-" + n + ".png",
+        sizes: n + "x" + n,
+        type: "image/png",
+      })),
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,7 +65,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       lang="en"
       className={[display.variable, body.variable, mono.variable].join(" ")}
     >
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

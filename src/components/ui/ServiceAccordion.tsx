@@ -28,7 +28,14 @@ function DemoLinks({ service }: { service: Service }) {
   return (
     <div className="service-demos">
       {demos.map((d) => (
-        <a key={d.id} href={d.url} target="_blank" rel="noopener noreferrer">
+        <a
+          key={d.id}
+          href={d.url}
+          data-demo-view={d.name}
+          data-service-name={service.title}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           View Live Demo · {d.name} <ArrowUpRight size={15} />
         </a>
       ))}
