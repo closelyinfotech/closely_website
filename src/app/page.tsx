@@ -2,6 +2,9 @@ import LiveDemos from "@/components/sections/LiveDemos";
 import WhyClosely from "@/components/sections/WhyClosely";
 import OurProcess from "@/components/sections/OurProcess";
 import TechnologyStack from "@/components/sections/TechnologyStack";
+import AboutClosely from "@/components/sections/AboutClosely";
+import Testimonials from "@/components/sections/Testimonials";
+import "@/components/sections/about.css";
 import "@/components/sections/studio.css";
 import Header from "@/components/layout/Header";
 import Action from "@/components/ui/Action";
@@ -49,6 +52,8 @@ export default function Home() {
         <WhyClosely />
         <OurProcess />
         <TechnologyStack />
+        <AboutClosely />
+        <Testimonials />
       </main>
     </div>
   );

@@ -1,5 +1,6 @@
 import { technologies } from "@/data/technologies";
 import Action from "../ui/Action";
+import { Database } from "lucide-react";
 export default function TechnologyStack() {
   return (
     <section className="tech-stack" aria-labelledby="tech-title">
@@ -12,15 +13,21 @@ export default function TechnologyStack() {
               tabIndex={0}
               style={{ "--brand-color": color } as React.CSSProperties}
             >
-              {icon && (
+              {icon ? (
                 <span
                   aria-hidden="true"
                   style={{
                     maskImage: "url(/images/technologies/" + icon + ".svg)",
                   }}
                 />
+              ) : (
+                <Database aria-hidden="true" size={25} />
               )}
-              {icon === "dotnet" ? <span className="sr-only">{name}</span> : name}
+              {icon === "dotnet" ? (
+                <span className="sr-only">{name}</span>
+              ) : (
+                name
+              )}
             </li>
           ))}
         </ul>

@@ -37,14 +37,21 @@ export default function OurProcess() {
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section);
   const reduced = useReducedMotion();
-  const [current, setCurrent] = useState(0);
+  const [{ current, fast }, setStep] = useState({ current: 0, fast: false });
+  const lastStep = useRef({ index: 0, time: -Infinity });
   const { scrollYProgress } = useScroll({
     target: line,
     offset: ["start 52%", "end 52%"],
   });
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     const next = Math.round(value * (steps.length - 1));
-    if (next !== current) setCurrent(next);
+    if (next === lastStep.current.index) return;
+    const now = performance.now();
+    const rapid =
+      now - lastStep.current.time < 430 ||
+      Math.abs(next - lastStep.current.index) > 1;
+    lastStep.current = { index: next, time: now };
+    setStep({ current: next, fast: rapid });
   });
   return (
     <section
@@ -65,7 +72,11 @@ export default function OurProcess() {
             A clear, collaborative process that keeps you involved at every
             important step.
           </p>
-          <div className="process-stage">
+          <div
+            className="process-stage"
+            data-fast={fast}
+            data-step={steps[current].id}
+          >
             <ProcessIllustration key={current} step={steps[current].id} />
           </div>
         </div>

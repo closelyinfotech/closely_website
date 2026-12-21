@@ -31,9 +31,11 @@ export default function Action({
         ? "#services"
         : label === "Live Demos"
           ? "#demos"
-          : label === "Home"
-            ? "#home"
-            : "";
+          : label === "About Us"
+            ? "#about"
+            : label === "Home"
+              ? "#home"
+              : "";
   const content = (
     <>
       {label}
@@ -95,10 +97,8 @@ export default function Action({
               Interested in a website like <strong>{demo.demoName}</strong>?
               Project enquiries will open when the studio launches.
             </>
-          ) : contact ? (
-            "Project enquiries will open when the studio launches."
           ) : (
-            "Closely Info Tech is an independent digital design and development studio based in India."
+            "Project enquiries will open when the studio launches."
           )}
         </div>
       </dialog>
