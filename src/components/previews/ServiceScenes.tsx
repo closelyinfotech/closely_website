@@ -22,6 +22,7 @@ const interior = "/images/demos/1600210492486-724fe5c67fb0.jpg";
 function Photo({ src, small = false }: { src: string; small?: boolean }) {
   return (
     <Image
+      loading="eager"
       alt=""
       src={src}
       fill

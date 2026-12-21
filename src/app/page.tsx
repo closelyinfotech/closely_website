@@ -1,3 +1,4 @@
+import "@/components/ui/frames.css";
 import FAQ from "@/components/sections/FAQ";
 import ContactFooter from "@/components/layout/ContactFooter";
 import "@/components/sections/closing.css";

@@ -1,5 +1,6 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { DecodedFrame, useNearby, PreviewLink } from "./DecodedFrame";
+import { publishedDemos } from "@/data/demos";
 import type { Service, ServiceAssets, PreviewType } from "@/types/service";
 import {
   Portfolios,
@@ -76,7 +77,10 @@ export default function ServicePreview({
   service: Service | null;
   assets: ServiceAssets;
 }) {
-  const reduced = useReducedMotion();
+  const [nearRef, near] = useNearby<HTMLDivElement>();
+  const demo = publishedDemos.find(
+    (d) => service && d.relatedServices.includes(service.previewType),
+  );
   const [Scene, description] = service
     ? scenes[service.previewType]
     : ([Idea, undefined] as const);
@@ -89,7 +93,7 @@ export default function ServicePreview({
           ? "Priya Couture · In development / Concept bag"
           : "Studio concept";
   return (
-    <div className="service-stage">
+    <div className="service-stage" ref={nearRef}>
       <svg className="service-lines" viewBox="0 0 640 560" aria-hidden="true">
         <path
           d="M-10 150L190 35 565 250V510L390 610M655 332L360 503 60 330V180L410 -20"
@@ -99,27 +103,36 @@ export default function ServicePreview({
         <circle cx="190" cy="35" r="4" fill="var(--gold)" />
         <circle cx="360" cy="503" r="5" fill="var(--aqua)" />
       </svg>
-      <AnimatePresence initial={false}>
-        <motion.figure
+      {near && (
+        <DecodedFrame
           key={service?.id ?? "idea"}
-          aria-label={description}
-          initial={reduced ? false : { opacity: 0, y: 10, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -10 }}
-          transition={{
-            duration: reduced ? 0 : 0.4,
-            ease: [0.22, 0.75, 0.25, 1],
-          }}
+          className="service-art"
+          fallback={
+            service?.previewType === "ecommerce" && assets["priya-couture"] ? (
+              <PreviewLink
+                name="Priya Couture"
+                url={assets["priya-couture"].websiteUrl}
+              />
+            ) : demo ? (
+              <PreviewLink demo name={demo.name} url={demo.url} />
+            ) : (
+              <a className="preview-recovery" href="#work">
+                Explore our work ↗
+              </a>
+            )
+          }
         >
-          <div
-            className="scene"
-            aria-hidden={!!service && service.id !== "redesign"}
-          >
-            <Scene assets={assets} />
-          </div>
-          {service && <figcaption>{caption}</figcaption>}
-        </motion.figure>
-      </AnimatePresence>
+          <figure aria-label={description}>
+            <div
+              className="scene"
+              aria-hidden={!!service && service.id !== "redesign"}
+            >
+              <Scene assets={assets} />
+            </div>
+            {service && <figcaption>{caption}</figcaption>}
+          </figure>
+        </DecodedFrame>
+      )}
     </div>
   );
 }

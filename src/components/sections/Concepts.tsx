@@ -1,3 +1,4 @@
+import { DecodedFrame, PreviewLink } from "../ui/DecodedFrame";
 import Image from "next/image";
 import { site } from "@/config/site";
 import { demoById } from "@/data/demos";
@@ -48,7 +49,16 @@ function Screen({
   const url = demo?.url ?? site.demos[name].trim();
   const linked = /^https?:\/\//i.test(url) && URL.canParse(url);
   return (
-    <div className={`screen ${name}`}>
+    <DecodedFrame
+      className={`screen ${name}`}
+      fallback={
+        linked ? (
+          <PreviewLink url={url} name={demo?.name ?? previews[name][0]} demo />
+        ) : (
+          <a href="#work">Our work</a>
+        )
+      }
+    >
       <div className="artwork" aria-hidden="true">
         {demo ? (
           <Image
@@ -80,7 +90,7 @@ function Screen({
           <span>View Live Demo</span>
         </a>
       )}
-    </div>
+    </DecodedFrame>
   );
 }
 

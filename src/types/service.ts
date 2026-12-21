@@ -19,4 +19,7 @@ export interface Service {
   isActive: boolean;
 }
 export type ServiceContext = Pick<Service, "id" | "title">;
-export type ServiceAssets = Record<string, { desktop: string; mobile: string }>;
+export type ServiceAssets = Record<
+  string,
+  { desktop: string; mobile: string; websiteUrl: string }
+>;

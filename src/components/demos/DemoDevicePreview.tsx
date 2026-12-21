@@ -1,7 +1,8 @@
 import { Monitor, Smartphone, ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useReducedMotion } from "motion/react";
+import { DecodedFrame, PreviewLink } from "../ui/DecodedFrame";
+import { useEffect, useRef, useState, useLayoutEffect } from "react";
 import type { Demo } from "@/data/demos";
 export type Device = "desktop" | "mobile";
 type Controls = { device: Device; setDevice: (d: Device) => void };
@@ -41,82 +42,99 @@ export function LiveLink({
     </a>
   );
 }
-const frames = {
-  enter: (dir: number) => ({
-    opacity: 0,
-    x: dir * 42,
-    y: dir ? 0 : 10,
-    scale: 0.965,
-  }),
-  shown: { opacity: 1, x: 0, y: 0, scale: 1 },
-  exit: (dir: number) => ({
-    opacity: 0,
-    x: -dir * 42,
-    y: dir ? 0 : -10,
-    scale: 0.965,
-  }),
-};
-export function DemoDevicePreview({
-  demo,
-  device,
-  direction = 0,
-  expanded = false,
-}: {
-  demo: Demo;
-  device: Device;
-  direction?: number;
-  expanded?: boolean;
-}) {
-  const reduce = useReducedMotion();
+type Shot = { demo: Demo; device: Device; expanded: boolean };
+function shotKey(shot: Shot) {
+  return shot.demo.slug + "-" + shot.device + "-" + shot.expanded;
+}
+function DeviceFrame({ demo, device, expanded }: Shot) {
   const mobile = device === "mobile";
   const extended = expanded && !mobile && demo.scrollImage;
   return (
+    <div className={"gallery-device " + device}>
+      {!mobile && (
+        <div className="gallery-browser" aria-hidden="true">
+          <i />
+          {new URL(demo.url).hostname}
+        </div>
+      )}
+      <div className="gallery-display" tabIndex={extended ? 0 : undefined}>
+        <Image
+          loading="eager"
+          src={extended || (mobile ? demo.mobileImage : demo.desktopImage)}
+          alt={demo.name + " " + device + " website preview"}
+          width={mobile ? 390 : 1440}
+          height={mobile ? 844 : 900}
+          sizes={
+            mobile
+              ? "(max-width: 640px) 48vw, 420px"
+              : expanded
+                ? "95vw"
+                : "(max-width: 900px) 86vw, (max-width: 1620px) 52vw, 810px"
+          }
+          draggable={false}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function DemoDevicePreview({
+  demo,
+  device,
+  expanded = false,
+}: Omit<Shot, "expanded"> & { expanded?: boolean }) {
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState<Shot | null>(null);
+  const target = { demo, device, expanded };
+  const key = shotKey(target);
+  // Keep the decoded DOM node mounted. Only the current target may replace it.
+  const [outgoing, setOutgoing] = useState<Shot | null>(null);
+  const slides =
+    shown && shotKey(shown) !== key
+      ? [shown, target]
+      : outgoing
+        ? [outgoing, target]
+        : [target];
+  useEffect(() => {
+    if (!outgoing) return;
+    const end = setTimeout(() => setOutgoing(null), 350);
+    return () => clearTimeout(end);
+  }, [outgoing]);
+  const selected = useRef(key);
+  useLayoutEffect(() => {
+    selected.current = key;
+  }, [key]);
+  return (
     <div className="gallery-frame-area">
-      <AnimatePresence initial={false} custom={direction}>
-        <motion.div
-          key={demo.slug + device}
-          custom={direction}
-          className="gallery-slide"
-          variants={frames}
-          initial={reduce ? false : "enter"}
-          animate="shown"
-          exit={reduce ? undefined : "exit"}
-          transition={{
-            duration: reduce ? 0 : 0.44,
-            ease: [0.22, 0.75, 0.28, 1],
-          }}
-        >
-          <div className={"gallery-device " + device}>
-            {!mobile && (
-              <div className="gallery-browser" aria-hidden="true">
-                <i />
-                {new URL(demo.url).hostname}
-              </div>
-            )}
-            <div
-              className="gallery-display"
-              tabIndex={extended ? 0 : undefined}
+      {slides.map((shot) => {
+        const id = shotKey(shot);
+        return (
+          <div
+            key={id}
+            className="gallery-slide"
+            data-retiring={id !== key && id !== (shown && shotKey(shown))}
+          >
+            <DecodedFrame
+              className="demo-art"
+              hidden={id !== key}
+              onSettled={() => {
+                if (
+                  selected.current === id &&
+                  (!shown || shotKey(shown) !== id)
+                ) {
+                  setOutgoing(reduce ? null : shown);
+                  setShown(shot);
+                }
+              }}
+              fallback={
+                <PreviewLink demo name={shot.demo.name} url={shot.demo.url} />
+              }
             >
-              <Image
-                src={
-                  extended || (mobile ? demo.mobileImage : demo.desktopImage)
-                }
-                alt={demo.name + " " + device + " website preview"}
-                width={mobile ? 390 : 1440}
-                height={mobile ? 844 : 900}
-                sizes={
-                  mobile
-                    ? "(max-width: 640px) 48vw, 420px"
-                    : expanded
-                      ? "95vw"
-                      : "(max-width: 900px) 86vw, (max-width: 1620px) 52vw, 810px"
-                }
-                draggable={false}
-              />
-            </div>
+              <DeviceFrame {...shot} />
+            </DecodedFrame>
           </div>
-        </motion.div>
-      </AnimatePresence>
+        );
+      })}
     </div>
   );
 }

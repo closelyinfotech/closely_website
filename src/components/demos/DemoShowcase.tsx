@@ -1,7 +1,15 @@
 "use client";
 import { useRef, useState, useEffect, useSyncExternalStore } from "react";
-import { ArrowLeft, ArrowRight, Maximize2, Share2, Check, Link2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Maximize2,
+  Share2,
+  Check,
+  Link2,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { useNearby } from "../ui/DecodedFrame";
 import Image from "next/image";
 import { publishedDemos, demoEnquiry, type Demo } from "@/data/demos";
 import Action from "../ui/Action";
@@ -88,9 +96,9 @@ export default function DemoShowcase() {
   const [selection, setSelection] = useState({
     filter: "All",
     slug: publishedDemos[0].slug,
-    direction: 0,
   });
-  const { filter, slug, direction } = selection;
+  const { filter, slug } = selection;
+  const [nearRef, near] = useNearby<HTMLDivElement>();
   const list = available(filter);
   const index = list.findIndex((d) => d.slug === slug);
   const demo = list[index];
@@ -106,7 +114,7 @@ export default function DemoShowcase() {
         (d) => d.slug === url.searchParams.get("demo"),
       );
       if (!match || (url.hash && url.hash !== "#demos")) return;
-      setSelection({ slug: match.slug, filter: "All", direction: 0 });
+      setSelection({ slug: match.slug, filter: "All" });
       document.getElementById("demos")?.scrollIntoView({ behavior: "instant" });
     }
     const frame = requestAnimationFrame(followLink);
@@ -134,12 +142,11 @@ export default function DemoShowcase() {
       const next =
         (demos.findIndex((d) => d.slug === prev.slug) + delta + demos.length) %
         demos.length;
-      return { ...prev, slug: demos[next].slug, direction: delta };
+      return { ...prev, slug: demos[next].slug };
     });
   }
   function setDevice(d: Device) {
     changeDevice(d);
-    setSelection((prev) => ({ ...prev, direction: 0 }));
   }
   const controls = { device, setDevice };
   const fade = (delay: number) => ({
@@ -160,7 +167,6 @@ export default function DemoShowcase() {
               setSelection({
                 filter: f,
                 slug: next.slug,
-                direction: Math.sign(next.displayOrder - demo.displayOrder),
               });
               const rail = e.currentTarget.parentElement!;
               rail.scrollTo({
@@ -179,7 +185,7 @@ export default function DemoShowcase() {
           </button>
         ))}
       </div>
-      <div className="gallery-main">
+      <div className="gallery-main" ref={nearRef}>
         <div
           className="gallery-canvas"
           style={{ backgroundColor: demo.background }}
@@ -197,6 +203,7 @@ export default function DemoShowcase() {
           <div
             className="swipe-area"
             onPointerDown={(e) => {
+              if ((e.target as Element).closest("a")) return;
               if (e.isPrimary) {
                 start.current = { x: e.clientX, y: e.clientY };
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -217,11 +224,7 @@ export default function DemoShowcase() {
                 step(dx < 0 ? 1 : -1);
             }}
           >
-            <DemoDevicePreview
-              demo={demo}
-              device={device}
-              direction={direction}
-            />
+            {near && <DemoDevicePreview demo={demo} device={device} />}
           </div>
           <div className="gallery-nav">
             <button
@@ -278,7 +281,7 @@ export default function DemoShowcase() {
         role="group"
         aria-label="Choose design"
       >
-        {list.map((d, i) => (
+        {list.map((d) => (
           <button
             key={d.id}
             aria-pressed={slug === d.slug}
@@ -286,17 +289,24 @@ export default function DemoShowcase() {
               setSelection({
                 slug: d.slug,
                 filter,
-                direction: Math.sign(i - index),
               })
             }
           >
-            <Image
-              src={d.desktopImage}
-              alt=""
-              width={1440}
-              height={900}
-              sizes="(max-width: 900px) 155px, 110px"
-            />
+            <div className="thumb-slot">
+              {near && (
+                <Image
+                  loading="eager"
+                  onError={(e) => {
+                    e.currentTarget.style.visibility = "hidden";
+                  }}
+                  src={d.desktopImage}
+                  alt=""
+                  width={1440}
+                  height={900}
+                  sizes="(max-width: 900px) 155px, 110px"
+                />
+              )}
+            </div>
             <span>
               {d.name}
               <small>{d.filter}</small>

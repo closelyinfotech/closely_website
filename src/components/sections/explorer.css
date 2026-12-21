@@ -11,7 +11,7 @@
   margin-bottom: clamp(48px, 5vw, 82px);
 }
 .service-heading h2 {
-  font: 600 clamp(52px, 5.6vw, 90px)/1.02 var(--display);
+  font: 600 clamp(52px, 5.6vw, 90px) / 1.02 var(--display);
   letter-spacing: -0.058em;
   margin-top: 25px;
 }
@@ -50,7 +50,7 @@
   grid-template-columns: var(--indent) 1fr auto;
   text-align: left;
   align-items: center;
-  font: 500 clamp(20px, 1.94vw, 31px)/1.18 var(--display);
+  font: 500 clamp(20px, 1.94vw, 31px) / 1.18 var(--display);
   letter-spacing: -0.035em;
   padding: clamp(19px, 1.65vw, 28px) 0;
   color: #eef4fa;
@@ -253,9 +253,6 @@
     stroke-dasharray: 380;
     animation: trace-logo 1.2s ease both;
   }
-  .service-stage figure .handset {
-    animation: service-depth 0.45s ease-out;
-  }
 }
 @keyframes trace-logo {
   from {
@@ -263,14 +260,6 @@
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes service-depth {
-  from {
-    translate: 0 1.6cqw;
-  }
-  to {
-    translate: 0 0;
   }
 }
 @media (min-width: 901px) {

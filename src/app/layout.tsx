@@ -23,6 +23,9 @@ const mono = localFont({
   src: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
   variable: "--mono",
   preload: false,
+  // Match IBM Plex Mono’s character width so the mobile eyebrow keeps its line count.
+  adjustFontFallback: false,
+  fallback: ["monospace"],
 });
 const alt =
   "Closely Info Tech — We bring your vision closer to the world. Portfolio and business website previews.";

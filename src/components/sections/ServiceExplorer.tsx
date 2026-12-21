@@ -7,7 +7,14 @@ export default function ServiceExplorer() {
   const assets = Object.fromEntries(
     featuredProjects
       .filter((p) => p.publicationApproved)
-      .map((p) => [p.slug, { desktop: p.desktopImage, mobile: p.mobileImage }]),
+      .map((p) => [
+        p.slug,
+        {
+          desktop: p.desktopImage,
+          mobile: p.mobileImage,
+          websiteUrl: p.websiteUrl,
+        },
+      ]),
   );
   return (
     <section id="services" aria-labelledby="services-title">
