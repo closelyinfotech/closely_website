@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore, useEffect } from "react";
+import FeedbackSamples from "./FeedbackSamples";
 import StoryViewer from "./StoryViewer";
 import { demoById } from "@/data/demos";
 import type { PublicTestimonial } from "@/types/testimonial";
@@ -38,5 +39,12 @@ export default function StoryPreview() {
         .getElementById("testimonials")
         ?.scrollIntoView({ behavior: "instant" });
   }, [show]);
-  return show ? <StoryViewer stories={examples} preview="Development layout preview · Studio demos only · No client feedback" /> : null;
+  return show ? (
+    <StoryViewer
+      stories={examples}
+      preview="Development layout preview · Studio demos only · No client feedback"
+    />
+  ) : (
+    <FeedbackSamples />
+  );
 }

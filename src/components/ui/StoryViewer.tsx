@@ -127,15 +127,27 @@ export default function StoryViewer({
       }}
     >
       <div className="wrap">
-        <p className="eyebrow">Client stories</p>
+        <p className="eyebrow">
+          {preview ? "Client stories · Preview" : "Client stories"}
+        </p>
         <h2 id="story-heading">
-          Kind words from <span>our clients</span>
+          {preview ? (
+            <>
+              Sample <span>testimonials</span>
+            </>
+          ) : (
+            <>
+              Kind words from <span>our clients</span>
+            </>
+          )}
           <b>.</b>
         </h2>
-        <p className="intro-text">
-          Every project starts with a conversation. Here&apos;s what our clients
-          have to say about working with us.
-        </p>
+        {!preview && (
+          <p className="intro-text">
+            Every project starts with a conversation. Here&apos;s what our
+            clients have to say about working with us.
+          </p>
+        )}
         {preview && <p className="sample-note">{preview}</p>}
         <div
           className="quotes"
